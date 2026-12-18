@@ -1,0 +1,42 @@
+﻿《山水桂电》 | 桂林电子科技大学 · 花江校区
+80 秒，1920 × 1080，24 fps，18 个镜头。剪辑中无人、无旁白。
+
+Blender 工程
+另附的 .blend 可以单独打开。工程使用 Blender 5.3.1，包含相机动画与已打包的 WAV 音频。镜头各持续 96 或 120 帧，使用时间线标记切换。阅览室、阶梯教室和电子实验台作为独立布景置于校园西侧远处。工程中可选择对应相机查看。使用专用 OpenGL 渲染脚本完成出片，标题、校徽、雾、动态反射、示波器波形和夜色由该脚本处理，直接使用 Cycles 渲染会有视觉差异。
+
+从源码复现
+在 Windows 解压至独立文件夹，在解压目录运行以下 PowerShell 命令。本次建模采用 Python 3.13 的 Blender 5.3.1 bpy 模块，可用同版本 Blender 桌面程序运行建模脚本。成片使用 Python 3.12、支持 OpenGL 3.3 的 Intel 核显、Blender 5.3.1 与华文行楷、微软雅黑、楷体、Arial。文件夹内已包含导出的几何体与相机矩阵，可跳过建模步骤。
+python -m pip install -r requirements.txt
+python work/movie18.py
+python work/finish18.py
+
+如果要修改楼宇、重做相机轨迹或重新生成 .blend，在运行 movie18.py 之前执行以下命令，路径按实际安装位置调整。请先保留原有手工修改，因为建模脚本会重建同名输出和网格数据。
+New-Item -ItemType Directory -Force outputs
+& 'E:\Blender\blender.exe' -b --factory-startup --python-exit-code 1 -P work/scene18.py
+
+配乐
+J. S. Bach, Prelude in C major, BWV 846，选自《平均律键盘曲集》第一卷。原作与 1866 年 Franz Kroll 校订的 Bach-Gesellschaft 第十四卷已进入公版。用 CC0 OpenWTC 的前奏曲三页核对音符，bach.py 以代码合成钢琴音色，调整演奏速度、力度和延音以配合镜头。无需现代录音。可单独运行 python work/bach.py 重新生成 WAV。
+https://imslp.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846_(Bach,_Johann_Sebastian)
+https://commons.wikimedia.org/wiki/File:J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf
+
+本次修订依据
+南门及彩虹大道的路面标线、环湖红色铺装和弯道参考学校条目中“花江校区正门”“花江校区彩虹大道航拍”图片。
+https://bkso.baidu.com/item/桂林电子科技大学/0?fromModule=lemma_inlink
+教学区航拍、图书馆远景
+https://www.guetgjbk.com/pic/
+图书馆外立面
+https://www.guet.edu.cn/_upload/article/files/d1/09/4b5c5f0745cebda3a607df4069d5/bdf629f8-100a-4687-ac57-a16718a67b16.pdf#page=1
+图书馆入口正面与玻璃门
+https://ngoaingu-duhoc.com.vn/wp-content/uploads/2024/05/DH-KHKTDT-QUE-LAM-2024.pdf#page=5
+https://www.guet.edu.cn/mba/2026/0703/c3266a157165/page.htm
+阅读区参考校方文章首张室内照片，空间尺寸、立柱文字、家具排列为示意。
+https://www.guet.edu.cn/2023/1113/c478a112008/page.htm
+
+校园参考
+建筑为参考官方地图和公开摄影制作的近似模型，包含艺术化布景，不宜用作校园导航、测绘或建筑尺寸依据。
+https://www.guet.edu.cn/hjxqdt/list.htm
+https://www.guet.edu.cn/xyb/2023/0905/c838a105529/page.htm
+https://www.guet.edu.cn/2025/1215/c6374a147293/page.htm
+https://www.guet.edu.cn/2025/1001/c6374a142996/page.htm
+https://www.guet.edu.cn/2023/1113/c478a112008/page.htm
+https://www.guet.edu.cn/2023/1013/c6376a109340/page.htm
